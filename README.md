@@ -2,7 +2,7 @@
 
 DataMap scans an app's source code and maps which outside services receive user data, with the exact file and line as evidence for every finding.
 
-Built for the OpenAI Student Collective × Startup Shell Hackathon (December 2026), where it was one of the teams invited to the final showcase.
+Built by Vedika Bajpai and Raveena Ananth for the OpenAI Student Collective × Startup Shell Hackathon (December 2026), where it was one of six teams invited to the final showcase.
 
 ## What's here
 
