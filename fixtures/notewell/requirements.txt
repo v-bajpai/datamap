@@ -1,0 +1,7 @@
+openai
+stripe
+analytics-python
+sentry-sdk
+boto3
+requests
+twilio  # Optional notification SDK

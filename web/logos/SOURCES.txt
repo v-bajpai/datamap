@@ -1,0 +1,3 @@
+Brand SVG marks: Simple Icons (CC0), https://simpleicons.org/ and https://github.com/simple-icons/simple-icons/tree/11.15.0/icons. Segment: https://www.vectorlogo.zone/logos/segment/segment-icon.svg. Company marks remain trademarks of their respective owners.
+
+Additional catalog marks: Simple Icons CDN, https://cdn.simpleicons.org/; archived Bugsnag/Azure marks: https://github.com/simple-icons/simple-icons/tree/11.15.0/icons; Amplitude/SendGrid/Postmark: VectorLogoZone; Pinecone: https://www.pinecone.io/favicon.ico.

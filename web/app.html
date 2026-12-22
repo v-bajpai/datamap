@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050511">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src blob:; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJyYW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwODliOSIvPjxzdG9wIG9mZnNldD0iLjUwIiBzdG9wLWNvbG9yPSIjNDkzM2QxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjY5Y2M5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGcgZmlsbD0idXJsKCNicmFuZCkiPjxwYXRoIGQ9Ik0yMiAyNGgyM3Y3M0gyMlptMjktN2gyM3Y3M0g1MVptMjkgMTFoMjN2NzNIODBaIi8+PHBhdGggZD0ibTIyIDI0IDIzLTl2ODJsLTIzIDlabTI5LTcgMjMtOXY4MmwtMjMgOVptMjkgMTEgMjMtOXY4MmwtMjMgOVoiLz48L2c+PC9zdmc+">
+<title>DataMap — NoteWell workspace</title>
+<style>__DATAMAP_CSS__</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="login" class="login-view" hidden></div>
+<div id="app" class="app-shell" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="DataMap home"><span class="brand-mark"><img class="datamap-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJyYW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwODliOSIvPjxzdG9wIG9mZnNldD0iLjUwIiBzdG9wLWNvbG9yPSIjNDkzM2QxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjY5Y2M5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGcgZmlsbD0idXJsKCNicmFuZCkiPjxwYXRoIGQ9Ik0yMiAyNGgyM3Y3M0gyMlptMjktN2gyM3Y3M0g1MVptMjkgMTFoMjN2NzNIODBaIi8+PHBhdGggZD0ibTIyIDI0IDIzLTl2ODJsLTIzIDlabTI5LTcgMjMtOXY4MmwtMjMgOVptMjkgMTEgMjMtOXY4MmwtMjMgOVoiLz48L2c+PC9zdmc+" alt="" aria-hidden="true"></span>datamap<span class="brand-period">.</span></a>
+    <button class="workspace-switch" data-action="workspace"><span class="workspace-avatar">N</span><span><strong class="workspace-name">NoteWell</strong><small>Demo workspace</small></span><span class="switch-icon">⌘</span></button>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+    <div class="sidebar-bottom">
+      <div class="local-card"><span class="small-orbit"></span><strong>ZIP source stays in this browser.</strong><p>Parsed locally. The first scan downloads the Python runtime.</p><button class="text-button" data-action="limitations">About this scan</button></div>
+      <a class="nav-item" href="#settings" id="settings-link"><span data-icon="settings"></span>Workspace settings</a>
+      <button class="profile" data-action="profile"><span class="avatar" id="avatar">D</span><span><strong id="profile-name">Demo user</strong><small>Local demo session</small></span><span data-icon="logout"></span></button>
+    </div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><button class="icon-button mobile-menu" data-action="menu" aria-label="Toggle navigation"><span data-icon="menu"></span></button><div class="breadcrumb"><span class="workspace-name">NoteWell</span><span class="slash">/</span><strong id="breadcrumb">Overview</strong></div><div class="topbar-right"><button class="command-trigger" data-action="search" aria-label="Search workspace"><span data-icon="search"></span><span>Find anything</span><kbd>⌘ K</kbd></button><span class="local-indicator"><i></i>Local workspace</span><button class="icon-button" data-action="help" aria-label="Help"><span data-icon="help"></span></button></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="app-footer"><span><span class="tiny-mark">◈</span> Evidence first. Human review required.</span><span>Synthetic NoteWell repository <span class="footer-divider">·</span> <button class="text-button" data-action="limitations">Scope & limitations</button></span></footer>
+  </div>
+</div>
+<div id="drawer-backdrop" class="drawer-backdrop" hidden></div><aside id="drawer" class="drawer" aria-label="Service evidence" aria-modal="true" role="dialog" hidden></aside>
+<div id="modal-layer" class="modal-layer" hidden><div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="DataMap dialog"></div></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script type="application/json" id="scan-data">__DATAMAP_DATA__</script>
+<script>__DATAMAP_JS__</script>
+</body></html>

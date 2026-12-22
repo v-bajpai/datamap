@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const fflate=require('../web/vendor/fflate.js');
+const ctx=vm.createContext({fflate,TextDecoder,Uint8Array,btoa:s=>Buffer.from(s,'binary').toString('base64')});
+vm.runInContext(fs.readFileSync('../web/repository.js','utf8').replace('restoreRepositorySnapshot();',''),ctx);
+const zip=entries=>fflate.zipSync(Object.fromEntries(Object.entries(entries).map(([n,s])=>[n,fflate.strToU8(s)])));
+ctx.archive=zip({'project/package.json':'{"productName":"Lumen Desk"}','project/billing.py':'import stripe'});
+vm.runInContext('files=repoFiles(archive);brand=repositoryBrand(files,"project.zip")',ctx);
+assert.equal(ctx.brand.name,'Lumen Desk');assert.equal(ctx.brand.logo,null);assert.ok(ctx.files['billing.py']);assert.ok(!ctx.files['project/billing.py']);
+ctx.archive=zip({'../outside.py':'import stripe'});assert.throws(()=>vm.runInContext('repoFiles(archive)',ctx),/unsafe path/);
+ctx.archive=zip({'example/README.md':'# Field Notes\nDocumentation','example/code.py':'pass'});vm.runInContext('brand=repositoryBrand(repoFiles(archive),"example.zip")',ctx);assert.equal(ctx.brand.name,'Field Notes');
+ctx.archive=zip({'new/code.py':'pass'});vm.runInContext('brand=repositoryBrand(repoFiles(archive),"NewCo-main.zip")',ctx);assert.equal(ctx.brand.name,'NewCo');
+console.log('PASS: root-directory normalization, manifest/README/filename naming, absent-logo fallback, ZIP path rejection.');
+ctx.encoder=new TextEncoder();
+vm.runInContext("validatedFiles={'new.py':encoder.encode('import stripe\\n')};validScan={scan_id:'1234567890abcdef',files_scanned:1,sources:{'new.py':'import stripe\\n'},findings:[{evidence:[{file:'new.py',line:1}]}]};validateRepositoryScan(validScan,validatedFiles)",ctx);
+assert.throws(()=>vm.runInContext("validateRepositoryScan({...validScan,sources:{'new.py':'old demo code'}},validatedFiles)",ctx),/Source verification failed/);
+assert.throws(()=>vm.runInContext("validateRepositoryScan({...validScan,findings:[{evidence:[{file:'demo.py',line:1}]}]},validatedFiles)",ctx),/Evidence does not belong/);
+console.log('PASS: source bytes and evidence paths are checked against the imported archive.');
+
+ctx.archive=zip(Object.fromEntries(Array.from({length:1201},(_,i)=>['p/f'+i+'.py','pass'])));assert.throws(()=>vm.runInContext('repoFiles(archive)',ctx),/1,200/);
+ctx.archive=zip(Object.fromEntries(Array.from({length:31},(_,i)=>['p/f'+i+'.py','x'.repeat(500000)])));assert.throws(()=>vm.runInContext('repoFiles(archive)',ctx),/15 MB/);
+console.log('PASS: file-count and uncompressed-size limits.');

@@ -1,0 +1,2 @@
+# Only needed for printable QR labels. Photo capture and search use the standard library.
+qrcode==8.2

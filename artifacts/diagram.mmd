@@ -1,0 +1,8 @@
+flowchart LR
+  customer["Customer"] --> app["Scanned repository"]
+  app -->|"Content / transcripts / documents, Personal identifiers"| s0["AWS S3"]
+  app -->|"Content / transcripts / documents"| s1["OpenAI"]
+  app -->|"Service credential (own API key), Personal identifiers"| s2["Resend"]
+  app -->|"Personal identifiers, Usage events"| s3["Segment"]
+  app -->|"Content / transcripts / documents, Personal identifiers"| s4["Sentry"]
+  app -->|"Payment data, Personal identifiers"| s5["Stripe"]

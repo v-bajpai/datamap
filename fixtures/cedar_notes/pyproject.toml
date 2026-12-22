@@ -1,0 +1,4 @@
+[project]
+name = "cedar-notes"
+version = "0.0.1"
+description = "Synthetic team meeting notes prototype"

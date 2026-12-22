@@ -1,0 +1,500 @@
+{
+  "scan_id": "be9978cbc7c7ce5e",
+  "root": "Synthetic NoteWell demo",
+  "elapsed_seconds": 0.010248,
+  "files_scanned": 7,
+  "findings": [
+    {
+      "service": "AWS S3",
+      "category": "Cloud storage",
+      "purpose": "Store application objects (catalog guess; review)",
+      "status": "active_call",
+      "confidence": "High",
+      "needs_human_review": true,
+      "storage_location": "Not determinable from code",
+      "data_types": [
+        "Content / transcripts / documents",
+        "Personal identifiers"
+      ],
+      "data_reasons": {
+        "Personal identifiers": [
+          "user_id"
+        ],
+        "Content / transcripts / documents": [
+          "transcript_text"
+        ]
+      },
+      "risk_flags": [],
+      "evidence": [
+        {
+          "file": "storage.py",
+          "line": 7,
+          "end_line": 11,
+          "kind": "sdk_call",
+          "data_types": [
+            "Content / transcripts / documents",
+            "Personal identifiers"
+          ],
+          "data_reasons": {
+            "Personal identifiers": [
+              "user_id"
+            ],
+            "Content / transcripts / documents": [
+              "transcript_text"
+            ]
+          },
+          "variable_names": [
+            "Body",
+            "Bucket",
+            "Key",
+            "transcript_text",
+            "user_id"
+          ],
+          "risk_flags": []
+        },
+        {
+          "file": ".env.example",
+          "line": 6,
+          "end_line": 6,
+          "kind": "config"
+        },
+        {
+          "file": ".env.example",
+          "line": 7,
+          "end_line": 7,
+          "kind": "config"
+        },
+        {
+          "file": "requirements.txt",
+          "line": 5,
+          "end_line": 5,
+          "kind": "dependency"
+        },
+        {
+          "file": "storage.py",
+          "line": 1,
+          "end_line": 1,
+          "kind": "import"
+        }
+      ]
+    },
+    {
+      "service": "OpenAI",
+      "category": "AI API",
+      "purpose": "Generate summaries or other AI output (catalog guess; review)",
+      "status": "active_call",
+      "confidence": "High",
+      "needs_human_review": true,
+      "storage_location": "Not determinable from code",
+      "data_types": [
+        "Content / transcripts / documents"
+      ],
+      "data_reasons": {
+        "Content / transcripts / documents": [
+          "content",
+          "messages",
+          "transcript_text"
+        ]
+      },
+      "risk_flags": [
+        "content_to_ai_api"
+      ],
+      "evidence": [
+        {
+          "file": "summarizer.py",
+          "line": 9,
+          "end_line": 12,
+          "kind": "sdk_call",
+          "data_types": [
+            "Content / transcripts / documents"
+          ],
+          "data_reasons": {
+            "Content / transcripts / documents": [
+              "content",
+              "messages",
+              "transcript_text"
+            ]
+          },
+          "variable_names": [
+            "content",
+            "messages",
+            "model",
+            "role",
+            "transcript_text"
+          ],
+          "risk_flags": [
+            "content_to_ai_api"
+          ]
+        },
+        {
+          "file": ".env.example",
+          "line": 1,
+          "end_line": 1,
+          "kind": "config"
+        },
+        {
+          "file": "requirements.txt",
+          "line": 1,
+          "end_line": 1,
+          "kind": "dependency"
+        },
+        {
+          "file": "summarizer.py",
+          "line": 3,
+          "end_line": 3,
+          "kind": "import"
+        },
+        {
+          "file": "summarizer.py",
+          "line": 5,
+          "end_line": 5,
+          "kind": "config"
+        }
+      ]
+    },
+    {
+      "service": "Resend",
+      "category": "Email",
+      "purpose": "Send transactional email (catalog guess; review)",
+      "status": "active_call",
+      "confidence": "High",
+      "needs_human_review": true,
+      "storage_location": "Not determinable from code",
+      "data_types": [
+        "Auth tokens",
+        "Personal identifiers"
+      ],
+      "data_reasons": {
+        "Personal identifiers": [
+          "email",
+          "name"
+        ],
+        "Auth tokens": [
+          "Authorization"
+        ]
+      },
+      "risk_flags": [],
+      "evidence": [
+        {
+          "file": "mailer.py",
+          "line": 7,
+          "end_line": 13,
+          "kind": "http_call",
+          "data_types": [
+            "Auth tokens",
+            "Personal identifiers"
+          ],
+          "data_reasons": {
+            "Personal identifiers": [
+              "email",
+              "name"
+            ],
+            "Auth tokens": [
+              "Authorization"
+            ]
+          },
+          "variable_names": [
+            "Authorization",
+            "email",
+            "environ",
+            "from",
+            "headers",
+            "html",
+            "json",
+            "name",
+            "os",
+            "subject",
+            "timeout",
+            "to"
+          ],
+          "risk_flags": []
+        },
+        {
+          "file": ".env.example",
+          "line": 5,
+          "end_line": 5,
+          "kind": "config"
+        },
+        {
+          "file": "mailer.py",
+          "line": 8,
+          "end_line": 8,
+          "kind": "domain"
+        },
+        {
+          "file": "mailer.py",
+          "line": 9,
+          "end_line": 9,
+          "kind": "config"
+        }
+      ]
+    },
+    {
+      "service": "Segment",
+      "category": "Analytics",
+      "purpose": "Collect product usage events (catalog guess; review)",
+      "status": "active_call",
+      "confidence": "High",
+      "needs_human_review": true,
+      "storage_location": "Not determinable from code",
+      "data_types": [
+        "Personal identifiers",
+        "Usage events"
+      ],
+      "data_reasons": {
+        "Personal identifiers": [
+          "email",
+          "user_id"
+        ],
+        "Usage events": [
+          "event_name"
+        ]
+      },
+      "risk_flags": [
+        "personal_identifiers_to_analytics"
+      ],
+      "evidence": [
+        {
+          "file": "telemetry.py",
+          "line": 6,
+          "end_line": 6,
+          "kind": "sdk_call",
+          "data_types": [
+            "Personal identifiers",
+            "Usage events"
+          ],
+          "data_reasons": {
+            "Personal identifiers": [
+              "email",
+              "user_id"
+            ],
+            "Usage events": [
+              "event_name"
+            ]
+          },
+          "variable_names": [
+            "email",
+            "event_name",
+            "user_id"
+          ],
+          "risk_flags": [
+            "personal_identifiers_to_analytics"
+          ]
+        },
+        {
+          "file": ".env.example",
+          "line": 3,
+          "end_line": 3,
+          "kind": "config"
+        },
+        {
+          "file": "requirements.txt",
+          "line": 3,
+          "end_line": 3,
+          "kind": "dependency"
+        },
+        {
+          "file": "telemetry.py",
+          "line": 1,
+          "end_line": 1,
+          "kind": "import"
+        }
+      ]
+    },
+    {
+      "service": "Sentry",
+      "category": "Error tracking",
+      "purpose": "Collect application errors and diagnostic context (catalog guess; review)",
+      "status": "active_call",
+      "confidence": "High",
+      "needs_human_review": true,
+      "storage_location": "Not determinable from code",
+      "data_types": [
+        "Content / transcripts / documents",
+        "Personal identifiers"
+      ],
+      "data_reasons": {
+        "Personal identifiers": [
+          "email"
+        ],
+        "Content / transcripts / documents": [
+          "transcript_text"
+        ]
+      },
+      "risk_flags": [
+        "whole_request_to_error_tracker"
+      ],
+      "evidence": [
+        {
+          "file": "telemetry.py",
+          "line": 12,
+          "end_line": 12,
+          "kind": "sdk_call",
+          "data_types": [
+            "Content / transcripts / documents",
+            "Personal identifiers"
+          ],
+          "data_reasons": {
+            "Personal identifiers": [
+              "email"
+            ],
+            "Content / transcripts / documents": [
+              "transcript_text"
+            ]
+          },
+          "variable_names": [
+            "data",
+            "email",
+            "request",
+            "request_body",
+            "transcript_text"
+          ],
+          "risk_flags": [
+            "whole_request_to_error_tracker"
+          ]
+        },
+        {
+          "file": ".env.example",
+          "line": 4,
+          "end_line": 4,
+          "kind": "config"
+        },
+        {
+          "file": "requirements.txt",
+          "line": 4,
+          "end_line": 4,
+          "kind": "dependency"
+        },
+        {
+          "file": "telemetry.py",
+          "line": 2,
+          "end_line": 2,
+          "kind": "import"
+        }
+      ]
+    },
+    {
+      "service": "Stripe",
+      "category": "Payments",
+      "purpose": "Process customer payments (catalog guess; review)",
+      "status": "active_call",
+      "confidence": "High",
+      "needs_human_review": true,
+      "storage_location": "Not determinable from code",
+      "data_types": [
+        "Payment data",
+        "Personal identifiers"
+      ],
+      "data_reasons": {
+        "Personal identifiers": [
+          "customer_email",
+          "receipt_email"
+        ],
+        "Payment data": [
+          "amount",
+          "currency",
+          "payment_method",
+          "payment_token",
+          "receipt_email"
+        ]
+      },
+      "risk_flags": [],
+      "evidence": [
+        {
+          "file": "billing.py",
+          "line": 5,
+          "end_line": 10,
+          "kind": "sdk_call",
+          "data_types": [
+            "Payment data",
+            "Personal identifiers"
+          ],
+          "data_reasons": {
+            "Personal identifiers": [
+              "customer_email",
+              "receipt_email"
+            ],
+            "Payment data": [
+              "amount",
+              "currency",
+              "payment_method",
+              "payment_token",
+              "receipt_email"
+            ]
+          },
+          "variable_names": [
+            "amount",
+            "currency",
+            "customer_email",
+            "payment_method",
+            "payment_token",
+            "receipt_email"
+          ],
+          "risk_flags": []
+        },
+        {
+          "file": ".env.example",
+          "line": 2,
+          "end_line": 2,
+          "kind": "config"
+        },
+        {
+          "file": "billing.py",
+          "line": 1,
+          "end_line": 1,
+          "kind": "import"
+        },
+        {
+          "file": "requirements.txt",
+          "line": 2,
+          "end_line": 2,
+          "kind": "dependency"
+        }
+      ]
+    },
+    {
+      "service": "Twilio",
+      "category": "Messaging",
+      "purpose": "Send customer messages (catalog guess; review)",
+      "status": "declared_but_unused",
+      "confidence": "Low",
+      "needs_human_review": true,
+      "storage_location": "Not determinable from code",
+      "data_types": [
+        "Unknown, needs human review"
+      ],
+      "data_reasons": {},
+      "risk_flags": [],
+      "evidence": [
+        {
+          "file": "requirements.txt",
+          "line": 7,
+          "end_line": 7,
+          "kind": "dependency"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "limitations": [
+    "Only sees code; cannot see manual CSV sharing, email, Zapier, spreadsheets, or vendor contracts.",
+    "Static call sites do not prove execution in production or exhaustive data flow.",
+    "Name-based classification can be wrong; generic variables remain Unknown.",
+    "Python call tracing is limited to local assignments and known catalog methods; wrappers, dynamic URLs, branches, shadowing, and multi-layer flow may be missed or ambiguous.",
+    "Other languages have dependency/config signals only; no confirmed call tracing.",
+    "Storage location: Not determinable from code. No legal compliance or certification claim.",
+    "Human review is required before sharing with a customer. Evidence snapshots may contain sensitive source."
+  ],
+  "sources": {
+    ".env.example": "OPENAI_API_KEY=sk_test_FAKE123\nSTRIPE_SECRET_KEY=sk_test_FAKE_STRIPE\nSEGMENT_WRITE_KEY=FAKE_SEGMENT_WRITE_KEY\nSENTRY_DSN=https://FAKE@example.sentry.io/0\nRESEND_API_KEY=re_FAKE123\nAWS_ACCESS_KEY_ID=FAKE_NOT_A_REAL_ACCESS_KEY\nAWS_SECRET_ACCESS_KEY=FAKE_NOT_A_REAL_SECRET\n",
+    "billing.py": "import stripe\n\n\ndef charge(customer_email, payment_token):\n    return stripe.PaymentIntent.create(\n        amount=1200,\n        currency=\"usd\",\n        receipt_email=customer_email,\n        payment_method=payment_token,\n    )\n",
+    "mailer.py": "import os\nimport requests\n\n\ndef send_welcome(email, name):\n    # Raw HTTP integration, without a Resend SDK dependency.\n    return requests.post(\n        \"https://api.resend.com/emails\",\n        headers={\"Authorization\": \"Bearer \" + os.environ[\"RESEND_API_KEY\"]},\n        json={\"from\": \"demo@notewell.invalid\", \"to\": email,\n              \"subject\": \"Synthetic welcome\", \"html\": name},\n        timeout=5,\n    )\n",
+    "requirements.txt": "openai\nstripe\nanalytics-python\nsentry-sdk\nboto3\nrequests\ntwilio  # Optional notification SDK\n",
+    "storage.py": "import boto3\n\ns3 = boto3.client(\"s3\")\n\n\ndef save_transcript(user_id, transcript_text):\n    return s3.put_object(\n        Bucket=\"notewell-FAKE-demo\",\n        Key=user_id + \".txt\",\n        Body=transcript_text,\n    )\n",
+    "summarizer.py": "\"\"\"Synthetic source fixture. Do not install its SDKs or run it.\"\"\"\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])\n\n\ndef summarize(transcript_text):\n    return client.chat.completions.create(\n        model=\"FAKE_MODEL_FOR_STATIC_SCAN\",\n        messages=[{\"role\": \"user\", \"content\": transcript_text}],\n    )\n\n\n# Previous provider experiment (disabled).\n# import anthropic\n# client = anthropic.Anthropic(api_key=\"sk_test_FAKE_ANTHROPIC\")\n# client.messages.create(messages=[{\"content\": transcript_text}])\n",
+    "telemetry.py": "import analytics\nimport sentry_sdk\n\n\ndef track_signup(user_id, email, event_name=\"Signed Up\"):\n    analytics.track(user_id, event_name, {\"email\": email})\n\n\ndef record_failure(email, transcript_text):\n    request_body = {\"email\": email, \"transcript_text\": transcript_text}\n    # Attach diagnostic context for troubleshooting.\n    sentry_sdk.capture_event({\"request\": {\"data\": request_body}})\n"
+  },
+  "confidence_note": "High = recognized call and name-based data clues, not certainty about runtime flow or classification.",
+  "support": "Python known SDK methods and literal HTTP calls; other languages: signals only",
+  "repository_url": null
+}

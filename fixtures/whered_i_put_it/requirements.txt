@@ -1,0 +1,6 @@
+# Optional reference integrations. The offline demo does not import these adapters.
+openai
+azure-storage-blob
+requests
+stripe
+qrcode

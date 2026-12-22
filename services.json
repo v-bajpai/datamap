@@ -1,0 +1,685 @@
+[
+  {
+    "name": "OpenAI",
+    "category": "AI API",
+    "purpose": "Generate summaries or other AI output (catalog guess; review)",
+    "dependencies": [
+      "openai"
+    ],
+    "imports": [
+      "openai"
+    ],
+    "env": [
+      "OPENAI_API_KEY"
+    ],
+    "domains": [
+      "api.openai.com"
+    ],
+    "constructors": [
+      "OpenAI",
+      "AsyncOpenAI"
+    ],
+    "calls": [
+      "chat.completions.create",
+      "responses.create",
+      "embeddings.create",
+      "audio.transcriptions.create"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Anthropic",
+    "category": "AI API",
+    "purpose": "Generate AI output (catalog guess; review)",
+    "dependencies": [
+      "anthropic"
+    ],
+    "imports": [
+      "anthropic"
+    ],
+    "env": [
+      "ANTHROPIC_API_KEY"
+    ],
+    "domains": [
+      "api.anthropic.com"
+    ],
+    "constructors": [
+      "Anthropic",
+      "AsyncAnthropic"
+    ],
+    "calls": [
+      "messages.create"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Stripe",
+    "category": "Payments",
+    "purpose": "Process customer payments (catalog guess; review)",
+    "dependencies": [
+      "stripe"
+    ],
+    "imports": [
+      "stripe"
+    ],
+    "env": [
+      "STRIPE_SECRET_KEY",
+      "STRIPE_API_KEY"
+    ],
+    "domains": [
+      "api.stripe.com"
+    ],
+    "constructors": [
+      "StripeClient"
+    ],
+    "calls": [
+      "PaymentIntent.create",
+      "Customer.create",
+      "customers.create",
+      "payment_intents.create",
+      "checkout.Session.create"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Segment",
+    "category": "Analytics",
+    "purpose": "Collect product usage events (catalog guess; review)",
+    "dependencies": [
+      "analytics-python",
+      "@segment/analytics-node"
+    ],
+    "imports": [
+      "analytics",
+      "segment"
+    ],
+    "env": [
+      "SEGMENT_WRITE_KEY"
+    ],
+    "domains": [
+      "api.segment.io"
+    ],
+    "constructors": [
+      "Client",
+      "Analytics"
+    ],
+    "calls": [
+      "track",
+      "identify",
+      "page",
+      "group",
+      "alias"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Mixpanel",
+    "category": "Analytics",
+    "purpose": "Collect product usage events (catalog guess; review)",
+    "dependencies": [
+      "mixpanel"
+    ],
+    "imports": [
+      "mixpanel"
+    ],
+    "env": [
+      "MIXPANEL_TOKEN"
+    ],
+    "domains": [
+      "api.mixpanel.com"
+    ],
+    "constructors": [
+      "Mixpanel"
+    ],
+    "calls": [
+      "track",
+      "people_set"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Amplitude",
+    "category": "Analytics",
+    "purpose": "Collect product usage events (catalog guess; review)",
+    "dependencies": [
+      "amplitude-analytics",
+      "@amplitude/analytics-node"
+    ],
+    "imports": [
+      "amplitude"
+    ],
+    "env": [
+      "AMPLITUDE_API_KEY"
+    ],
+    "domains": [
+      "api2.amplitude.com"
+    ],
+    "constructors": [
+      "Amplitude"
+    ],
+    "calls": [
+      "track",
+      "identify"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "PostHog",
+    "category": "Analytics",
+    "purpose": "Collect product usage events (catalog guess; review)",
+    "dependencies": [
+      "posthog",
+      "posthog-node"
+    ],
+    "imports": [
+      "posthog"
+    ],
+    "env": [
+      "POSTHOG_API_KEY",
+      "POSTHOG_KEY"
+    ],
+    "domains": [
+      "us.i.posthog.com",
+      "eu.i.posthog.com",
+      "app.posthog.com"
+    ],
+    "constructors": [
+      "Posthog"
+    ],
+    "calls": [
+      "capture",
+      "identify",
+      "group_identify"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Google Analytics",
+    "category": "Analytics",
+    "purpose": "Collect website usage events (catalog guess; review)",
+    "dependencies": [
+      "google-analytics-data",
+      "@google-analytics/data"
+    ],
+    "imports": [
+      "google.analytics"
+    ],
+    "env": [
+      "GA_MEASUREMENT_ID",
+      "GA_API_SECRET"
+    ],
+    "domains": [
+      "www.google-analytics.com",
+      "region1.google-analytics.com"
+    ],
+    "constructors": [
+      "BetaAnalyticsDataClient"
+    ],
+    "calls": [
+      "run_report"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Sentry",
+    "category": "Error tracking",
+    "purpose": "Collect application errors and diagnostic context (catalog guess; review)",
+    "dependencies": [
+      "sentry-sdk",
+      "@sentry/node"
+    ],
+    "imports": [
+      "sentry_sdk"
+    ],
+    "env": [
+      "SENTRY_DSN"
+    ],
+    "domains": [
+      "sentry.io"
+    ],
+    "constructors": [],
+    "calls": [
+      "capture_event",
+      "capture_exception",
+      "capture_message",
+      "set_context",
+      "set_extra",
+      "set_user"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Datadog",
+    "category": "Error tracking",
+    "purpose": "Collect monitoring and diagnostic data (catalog guess; review)",
+    "dependencies": [
+      "datadog",
+      "ddtrace"
+    ],
+    "imports": [
+      "datadog",
+      "ddtrace"
+    ],
+    "env": [
+      "DD_API_KEY",
+      "DATADOG_API_KEY"
+    ],
+    "domains": [
+      "api.datadoghq.com",
+      "http-intake.logs.datadoghq.com"
+    ],
+    "constructors": [
+      "DogStatsd"
+    ],
+    "calls": [
+      "event",
+      "increment",
+      "gauge",
+      "histogram",
+      "send"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Rollbar",
+    "category": "Error tracking",
+    "purpose": "Collect application errors (catalog guess; review)",
+    "dependencies": [
+      "rollbar"
+    ],
+    "imports": [
+      "rollbar"
+    ],
+    "env": [
+      "ROLLBAR_ACCESS_TOKEN"
+    ],
+    "domains": [
+      "api.rollbar.com"
+    ],
+    "constructors": [],
+    "calls": [
+      "report_exc_info",
+      "report_message"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Bugsnag",
+    "category": "Error tracking",
+    "purpose": "Collect application errors (catalog guess; review)",
+    "dependencies": [
+      "bugsnag"
+    ],
+    "imports": [
+      "bugsnag"
+    ],
+    "env": [
+      "BUGSNAG_API_KEY"
+    ],
+    "domains": [
+      "notify.bugsnag.com"
+    ],
+    "constructors": [
+      "Client"
+    ],
+    "calls": [
+      "notify"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "SendGrid",
+    "category": "Email",
+    "purpose": "Send transactional email (catalog guess; review)",
+    "dependencies": [
+      "sendgrid"
+    ],
+    "imports": [
+      "sendgrid"
+    ],
+    "env": [
+      "SENDGRID_API_KEY"
+    ],
+    "domains": [
+      "api.sendgrid.com"
+    ],
+    "constructors": [
+      "SendGridAPIClient"
+    ],
+    "calls": [
+      "send",
+      "mail.send.post"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Mailgun",
+    "category": "Email",
+    "purpose": "Send transactional email (catalog guess; review)",
+    "dependencies": [
+      "mailgun",
+      "mailgun-python"
+    ],
+    "imports": [
+      "mailgun"
+    ],
+    "env": [
+      "MAILGUN_API_KEY"
+    ],
+    "domains": [
+      "api.mailgun.net",
+      "api.eu.mailgun.net"
+    ],
+    "constructors": [
+      "Client"
+    ],
+    "calls": [
+      "send",
+      "messages.create"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Postmark",
+    "category": "Email",
+    "purpose": "Send transactional email (catalog guess; review)",
+    "dependencies": [
+      "postmarker",
+      "postmark"
+    ],
+    "imports": [
+      "postmarker",
+      "postmark"
+    ],
+    "env": [
+      "POSTMARK_SERVER_TOKEN"
+    ],
+    "domains": [
+      "api.postmarkapp.com"
+    ],
+    "constructors": [
+      "PostmarkClient"
+    ],
+    "calls": [
+      "emails.send",
+      "send"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Resend",
+    "category": "Email",
+    "purpose": "Send transactional email (catalog guess; review)",
+    "dependencies": [
+      "resend"
+    ],
+    "imports": [
+      "resend"
+    ],
+    "env": [
+      "RESEND_API_KEY"
+    ],
+    "domains": [
+      "api.resend.com"
+    ],
+    "constructors": [],
+    "calls": [
+      "Emails.send",
+      "emails.send"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Twilio",
+    "category": "Messaging",
+    "purpose": "Send customer messages (catalog guess; review)",
+    "dependencies": [
+      "twilio"
+    ],
+    "imports": [
+      "twilio"
+    ],
+    "env": [
+      "TWILIO_ACCOUNT_SID",
+      "TWILIO_AUTH_TOKEN"
+    ],
+    "domains": [
+      "api.twilio.com"
+    ],
+    "constructors": [
+      "Client"
+    ],
+    "calls": [
+      "messages.create",
+      "calls.create"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "AWS S3",
+    "category": "Cloud storage",
+    "purpose": "Store application objects (catalog guess; review)",
+    "dependencies": [
+      "boto3",
+      "@aws-sdk/client-s3"
+    ],
+    "imports": [
+      "boto3"
+    ],
+    "env": [
+      "AWS_ACCESS_KEY_ID",
+      "AWS_SECRET_ACCESS_KEY",
+      "S3_BUCKET"
+    ],
+    "domains": [
+      "s3.amazonaws.com"
+    ],
+    "constructors": [
+      "client:s3",
+      "resource:s3"
+    ],
+    "calls": [
+      "put_object",
+      "upload_file",
+      "upload_fileobj",
+      "Object.put"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Google Cloud Storage",
+    "category": "Cloud storage",
+    "purpose": "Store application objects (catalog guess; review)",
+    "dependencies": [
+      "google-cloud-storage",
+      "@google-cloud/storage"
+    ],
+    "imports": [
+      "google.cloud.storage"
+    ],
+    "env": [
+      "GOOGLE_APPLICATION_CREDENTIALS",
+      "GCS_BUCKET"
+    ],
+    "domains": [
+      "storage.googleapis.com"
+    ],
+    "constructors": [
+      "Client"
+    ],
+    "calls": [
+      "upload_from_string",
+      "upload_from_filename",
+      "upload_from_file"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Azure Blob Storage",
+    "category": "Cloud storage",
+    "purpose": "Store application objects (catalog guess; review)",
+    "dependencies": [
+      "azure-storage-blob",
+      "@azure/storage-blob"
+    ],
+    "imports": [
+      "azure.storage.blob"
+    ],
+    "env": [
+      "AZURE_STORAGE_CONNECTION_STRING"
+    ],
+    "domains": [
+      "blob.core.windows.net"
+    ],
+    "constructors": [
+      "BlobServiceClient",
+      "from_connection_string"
+    ],
+    "calls": [
+      "upload_blob"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Supabase",
+    "category": "Database host",
+    "purpose": "Store application records (catalog guess; review)",
+    "dependencies": [
+      "supabase",
+      "@supabase/supabase-js"
+    ],
+    "imports": [
+      "supabase"
+    ],
+    "env": [
+      "SUPABASE_URL",
+      "SUPABASE_KEY"
+    ],
+    "domains": [
+      "supabase.co"
+    ],
+    "constructors": [
+      "create_client",
+      "acreate_client"
+    ],
+    "calls": [
+      "insert",
+      "upsert",
+      "update",
+      "execute"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Firebase",
+    "category": "Database host",
+    "purpose": "Store application records (catalog guess; review)",
+    "dependencies": [
+      "firebase-admin",
+      "firebase"
+    ],
+    "imports": [
+      "firebase_admin"
+    ],
+    "env": [
+      "FIREBASE_CONFIG",
+      "FIREBASE_PROJECT_ID"
+    ],
+    "domains": [
+      "firebaseio.com",
+      "firestore.googleapis.com"
+    ],
+    "constructors": [
+      "client",
+      "reference"
+    ],
+    "calls": [
+      "set",
+      "add",
+      "update"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "MongoDB Atlas",
+    "category": "Database host",
+    "purpose": "Store application records (host needs confirmation) (catalog guess; review)",
+    "dependencies": [
+      "pymongo",
+      "mongodb"
+    ],
+    "imports": [
+      "pymongo"
+    ],
+    "env": [
+      "MONGODB_URI"
+    ],
+    "domains": [
+      "mongodb.net"
+    ],
+    "constructors": [
+      "MongoClient"
+    ],
+    "calls": [
+      "insert_one",
+      "insert_many",
+      "update_one",
+      "replace_one"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Pinecone",
+    "category": "Vector database",
+    "purpose": "Store embeddings and associated metadata (catalog guess; review)",
+    "dependencies": [
+      "pinecone",
+      "pinecone-client"
+    ],
+    "imports": [
+      "pinecone"
+    ],
+    "env": [
+      "PINECONE_API_KEY"
+    ],
+    "domains": [
+      "pinecone.io"
+    ],
+    "constructors": [
+      "Pinecone"
+    ],
+    "calls": [
+      "upsert",
+      "update"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  },
+  {
+    "name": "Clerk",
+    "category": "Authentication",
+    "purpose": "Manage customer identities (catalog guess; review)",
+    "dependencies": [
+      "clerk-backend-api",
+      "@clerk/backend"
+    ],
+    "imports": [
+      "clerk_backend_api"
+    ],
+    "env": [
+      "CLERK_SECRET_KEY"
+    ],
+    "domains": [
+      "api.clerk.com"
+    ],
+    "constructors": [
+      "Clerk"
+    ],
+    "calls": [
+      "users.create",
+      "users.update",
+      "create_user",
+      "update_user"
+    ],
+    "note": "Signals and supported Python call patterns only; provider deployment and storage region require review."
+  }
+]

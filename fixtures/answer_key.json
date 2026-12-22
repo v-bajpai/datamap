@@ -1,0 +1,17 @@
+{
+  "project": "NoteWell",
+  "active_services": ["OpenAI", "Stripe", "Segment", "Sentry", "Resend", "AWS S3"],
+  "declared_unused": ["Twilio"],
+  "comment_only": ["Anthropic"],
+  "raw_http": ["Resend"],
+  "hidden_leak": {"service": "Sentry", "risk": "whole_request_to_error_tracker", "file": "telemetry.py", "line": 12},
+  "expected_data": {
+    "OpenAI": ["Content / transcripts / documents"],
+    "Stripe": ["Personal identifiers", "Payment data"],
+    "Segment": ["Personal identifiers", "Usage events"],
+    "Sentry": ["Personal identifiers", "Content / transcripts / documents"],
+    "Resend": ["Personal identifiers"],
+    "AWS S3": ["Content / transcripts / documents"]
+  },
+  "notes": "Synthetic ground truth only. Do not give this file to the unaided AI baseline. A static call is evidence of an integration, not proof it executes in production."
+}
