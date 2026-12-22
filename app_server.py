@@ -104,7 +104,10 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     latest = tools.ARTIFACTS / "latest_scan_id.txt"
-    if not latest.exists():
+    try:
+        tools.load_scan(latest.read_text().strip())
+    except (OSError, ValueError):
+        # A fresh clone names a latest scan but does not include the scan itself.
         tools.scan_repo(str(tools.ALLOWED_ROOT))
     tools.generate_report(latest.read_text().strip())
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
